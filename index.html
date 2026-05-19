@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Movilidad S.A. - Guía de Navegación Operativa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="bg-gradient-to-r from-emerald-950 to-slate-900 text-white shadow-md border-b-4 border-emerald-500">
+        <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="p-2.5 bg-emerald-500/20 rounded-xl border border-emerald-400/30">
+                    <i class="fa-solid fa-compass-drafting text-3xl text-emerald-400"></i>
+                </div>
+                <div>
+                    <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-emerald-400/20">Guía de Navegación Académica</span>
+                    <h1 class="text-2xl font-extrabold tracking-tight mt-1">Eco-Movilidad S.A.</h1>
+                    <p class="text-slate-300 text-xs font-medium">Plataforma Didáctica de Consulta y Co-creación Organizacional</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg px-4 py-2 text-right">
+                    <span class="text-[10px] text-amber-400 font-bold block uppercase tracking-wider"><i class="fa-solid fa-file-pen mr-1"></i>Entregable Externo</span>
+                    <span class="text-xs text-slate-200 font-medium">Responder en su Documento Colaborativo</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER DE INSTRUCCIÓN PRINCIPAL -->
+    <div class="bg-amber-500 text-slate-950 px-4 py-3.5 shadow-inner">
+        <div class="container mx-auto flex items-start gap-3">
+            <i class="fa-solid fa-circle-info text-xl shrink-0 mt-0.5"></i>
+            <div>
+                <p class="text-xs md:text-sm font-bold leading-snug">
+                    ¿CÓMO USAR ESTA GUÍA EN CLASE?
+                </p>
+                <p class="text-xs md:text-sm mt-0.5 opacity-90">
+                    Esta web es un <strong>manual interactivo de consulta teórica y práctica</strong>. No deben ingresar textos aquí. Su misión es leer el caso, ubicar el departamento asignado a su grupo, seguir el paso a paso detallado y estructurar las respuestas en el <strong>documento de trabajo colaborativo</strong> proporcionado por el docente.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container mx-auto px-4 py-8 flex-grow grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA: MENÚ Y CASO -->
+        <div class="lg:col-span-1 flex flex-col gap-6">
+            
+            <!-- IDENTIFICACIÓN DEL RETO -->
+            <section class="bg-white p-5 rounded-xl shadow-md border border-slate-200">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-dot text-emerald-600"></i> Estado del Reto
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+                        <span class="font-semibold text-slate-600">Nivel Académico:</span>
+                        <span class="bg-slate-100 text-slate-800 px-2 py-0.5 rounded font-medium">Pregrado</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+                        <span class="font-semibold text-slate-600">Ruta Pedagógica:</span>
+                        <span class="bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-bold border border-emerald-100">Práctica Aplicada</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pb-1">
+                        <span class="font-semibold text-slate-600">Metodología:</span>
+                        <span class="text-slate-500 font-medium">Sistema Abierto Síncrono</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENÚ DE NAVEGACIÓN -->
+            <nav class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="p-4 bg-slate-50 font-bold text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                    Contenidos del Manual
+                </div>
+                <div class="flex flex-col divide-y divide-slate-100">
+                    <button onclick="cambiarSeccion('sala_guerra')" id="btn_sala_guerra" class="nav-btn p-3.5 text-left font-semibold text-sm transition-all flex items-center gap-3 bg-emerald-50 border-r-4 border-emerald-600 text-emerald-950 cursor-pointer">
+                        <i class="fa-solid fa-building-shield text-emerald-600"></i> Sala de Guerra (Home)
+                    </button>
+                    <button onclick="cambiarSeccion('el_puente')" id="btn_el_puente" class="nav-btn p-3.5 text-left font-semibold text-sm transition-all text-slate-600 hover:bg-slate-50 flex items-center gap-3 cursor-pointer">
+                        <i class="fa-solid fa-circle-nodes text-slate-400"></i> El Puente Administrativo
+                    </button>
+                    <button onclick="cambiarSeccion('departamentos')" id="btn_departamentos" class="nav-btn p-3.5 text-left font-semibold text-sm transition-all text-slate-600 hover:bg-slate-50 flex items-center gap-3 cursor-pointer">
+                        <i class="fa-solid fa-network-wired text-slate-400"></i> Guías Departamentales
+                    </button>
+                    <button onclick="cambiarSeccion('rubrica')" id="btn_rubrica" class="nav-btn p-3.5 text-left font-semibold text-sm transition-all text-slate-600 hover:bg-slate-50 flex items-center gap-3 cursor-pointer">
+                        <i class="fa-solid fa-star-half-stroke text-slate-400"></i> Tablero de Evaluación
+                    </button>
+                </div>
+            </nav>
+
+            <!-- VARIABLES GLOBALES DEL SIMULADOR -->
+            <section class="bg-slate-900 text-slate-100 p-5 rounded-xl shadow-lg border border-slate-800">
+                <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-cubes"></i> Ficha Técnica del Reto
+                </h3>
+                <div class="text-xs space-y-3">
+                    <p><strong class="text-slate-400">Presupuesto Inicial:</strong> $1.200'000.000 COP</p>
+                    <div class="bg-slate-800 p-3 rounded-lg border border-slate-700">
+                        <span class="font-semibold text-emerald-400 block mb-1.5">Distribución de Capital:</span>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                            <li>40% Maquinaria y Tecnología</li>
+                            <li>30% Talento Humano y Op.</li>
+                            <li>20% Marketing de Lanzamiento</li>
+                            <li>10% Reserva Contingencia</li>
+                        </ul>
+                    </div>
+                    <p><strong class="text-slate-400">Materia Prima Crítica:</strong> $8.500 COP / kg</p>
+                    <p class="text-amber-300 font-medium"><i class="fa-solid fa-triangle-exclamation"></i> Límite Crítico: $9.200 COP / kg</p>
+                    <p class="text-red-400 font-medium"><i class="fa-solid fa-bug"></i> Tasa de Defectos: 4.2% (Celdas Litio)</p>
+                    <p><strong class="text-slate-400">Objetivos Fuerza Laboral:</strong> +23 Operarios y +3 Ingenieros</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: PANELES DE CONTENIDO DE TRABAJO -->
+        <div class="lg:col-span-3 flex flex-col gap-6">
+            
+            <!-- SECCIÓN 1: SALA DE GUERRA (HOME) -->
+            <section id="sec_sala_guerra" class="seccion-contenido bg-white p-6 md:p-8 rounded-xl shadow-md border border-slate-200">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Fase de Inmersión (Home)</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Eco-Movilidad S.A.: Activando la Maquinaria Administrativa</h2>
+                </div>
+                
+                <div class="text-slate-700 space-y-4 text-justify leading-relaxed text-sm">
+                    <p>
+                        <strong>El Escenario:</strong> Eco-Movilidad S.A. es una organización que nació en Bogotá hace tres años como un emprendimiento de triple impacto. Su modelo de negocio se basa en el diseño, fabricación y comercialización de vehículos eléctricos personales (bicicletas urbanas y scooters de alta autonomía) utilizando polímeros reciclados (plásticos de alta densidad recuperados de rellenos sanitarios) para el chasis y componentes estructurales.
+                    </p>
+                    <p>
+                        Tras consolidar su marca a nivel local, la junta directiva, liderada por el <strong>Director General, Carlos Mendoza</strong>, ha asegurado una ronda de inversión de <strong>$1.200 millones de pesos colombianos</strong> para financiar una expansión a nivel nacional (apertura de mercados en Medellín, Cali y Barranquilla) y la tecnificación de su planta de ensamblaje principal.
+                    </p>
+                    
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-lg my-6">
+                        <h4 class="font-bold text-amber-950 flex items-center gap-2 mb-1.5">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> El Conflicto Central: Mensaje de Carlos Mendoza
+                        </h4>
+                        <p class="text-sm text-amber-900 leading-relaxed font-medium">
+                            "El crecimiento acelerado está generando fricciones. Noto que, aunque hay capital y demanda, la empresa opera de manera fragmentada: los problemas de calidad en el ensamblaje de baterías detienen las ventas, el departamento financiero no se comunica a tiempo con compras, y los operarios de planta dependen de la aprobación de la alta gerencia hasta para cambiar un tornillo defectuoso, lo que dilata los tiempos de entrega. Para consolidar la expansión, los he convocado a una reestructuración sistémica, donde cada uno de los 7 departamentos clave debe diseñar y engranar su respectiva maquinaria administrativa."
+                        </p>
+                    </div>
+
+                    <h3 class="font-bold text-slate-900 text-base mt-6 mb-2">Instrucciones de Trabajo Colectivo:</h3>
+                    <p>
+                        Como comités asesores de administración, el docente les asignará un departamento (del Grupo 1 al Grupo 7). Su rol será analizar los datos provistos en esta guía, resolver los entregables estructuradamente en su plantilla colaborativa, e integrarse de manera coordinada en "El Puente" con sus compañeros para garantizar que Eco-Movilidad S.A. funcione de manera sinérgica y sistemática.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: EL PUENTE ADMINISTRATIVO -->
+            <section id="sec_el_puente" class="seccion-contenido bg-white p-6 md:p-8 rounded-xl shadow-md border border-slate-200 hidden">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Espacio de Integración Colectiva</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">El Puente Administrativo</h2>
+                </div>
+                
+                <p class="text-slate-600 mb-6 text-sm leading-relaxed text-justify">
+                    <strong>¿Qué es la conectividad sistémica?</strong> En la teoría de sistemas, un sistema abierto interactúa con su entorno y sus componentes internos son interdependientes. Esto significa que lo que produce su departamento no es el final del camino; es la materia prima para que el siguiente departamento pueda empezar a trabajar.
+                </p>
+
+                <!-- FLUJO DE DATOS EXPLICATIVO -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-6">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 text-center">
+                        <i class="fa-solid fa-arrows-spin mr-1"></i> Secuencia del Flujo de Valor Sinergético
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">1. ESTRATEGIA</span>
+                            <p class="text-xs font-bold mt-2 text-slate-800">Grupo 1 (Planeación)</p>
+                            <p class="text-[10px] text-slate-500 mt-1">Define el norte que el Grupo 2 (Producción) debe dimensionar físicamente.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">2. INFRAESTRUCTURA</span>
+                            <p class="text-xs font-bold mt-2 text-slate-800">Grupos 2 y 3 (Estructura)</p>
+                            <p class="text-[10px] text-slate-500 mt-1">Crean el organigrama y perfiles de cargo para que el Grupo 4 lidere.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full">3. ACCIÓN Y MERCADO</span>
+                            <p class="text-xs font-bold mt-2 text-slate-800">Grupos 4 y 5 (Dirección)</p>
+                            <p class="text-[10px] text-slate-500 mt-1">Guían al equipo humano y transmiten valor al mercado, requiriendo control de costos.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">4. CONTROL VIVO</span>
+                            <p class="text-xs font-bold mt-2 text-slate-800">Grupos 6 y 7 (Control)</p>
+                            <p class="text-[10px] text-slate-500 mt-1">Controlan la rentabilidad y reducen la tasa de fallas del 4.2%, realimentando a Planeación.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="font-extrabold text-sm text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-file-pen"></i> Pauta de Redacción para el Acta de Conectividad (El Puente)
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed text-justify">
+                        En su documento colaborativo, cada comité departamental debe escribir un párrafo de **máximo 150 palabras** sustentando su engranaje. Utilicen la siguiente estructura orientadora de tres pasos:
+                    </p>
+                    <div class="border-t border-slate-800 pt-3 text-xs space-y-3">
+                        <p><strong>Paso A - Insumo Recibido:</strong> "Para que nuestro departamento pueda trabajar, es indispensable que el Grupo anterior nos proporcione..." (Ejemplo: *Grupo 3 necesita que el Grupo 2 defina los cargos en el organigrama para saber qué perfiles buscar*).</p>
+                        <p><strong>Paso B - Procesamiento Interno:</strong> "Con ese insumo, nuestra área aplica técnicas de..." (Ejemplo: *Establecer perfiles de competencia para los 3 Ingenieros y los operarios*).</p>
+                        <p><strong>Paso C - Entregable de Salida (Output):</strong> "Finalmente, el resultado que le entregamos al departamento que nos sigue es... lo cual les servirá para..." (Ejemplo: *Entregamos los perfiles detallados al Grupo 4, para que ellos puedan diseñar el estilo de liderazgo y las políticas de empowerment adecuadas a ese tipo de profesionales*).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: PANELES ESPECÍFICOS POR DEPARTAMENTO -->
+            <section id="sec_departamentos" class="seccion-contenido bg-white p-6 md:p-8 rounded-xl shadow-md border border-slate-200 hidden">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Guía Temática Detallada</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Manual de Instrucciones de Trabajo</h2>
+                </div>
+
+                <!-- SELECTOR DE DEPARTAMENTO -->
+                <div class="mb-6">
+                    <label class="block font-bold text-slate-700 text-sm mb-2"><i class="fa-solid fa-arrows-to-dot text-emerald-600 mr-1"></i> Selecciona tu Grupo / Departamento Asignado:</label>
+                    <select id="select_departamento" onchange="alternarVisibilidadDepartamento()" class="w-full p-3.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 font-bold focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm cursor-pointer transition-all shadow-sm">
+                        <option value="g1">🏢 Grupo 1: Planeación Estratégica (Alta Gerencia)</option>
+                        <option value="g2">⚙️ Grupo 2: Producción y Operaciones</option>
+                        <option value="g3">👥 Grupo 3: Talento Humano</option>
+                        <option value="g4">🎯 Grupo 4: Liderazgo y Cultura (Gerencia Media)</option>
+                        <option value="g5">📢 Grupo 5: Comunicación y Marketing</option>
+                        <option value="g6">💰 Grupo 6: Financiero y Presupuestos</option>
+                        <option value="g7">🔬 Grupo 7: Calidad e Innovación</option>
+                    </select>
+                </div>
+
+                <!-- CONTENEDOR DE GUÍAS DE DEPARTAMENTOS -->
+                <div id="contenedor_formularios_dep" class="space-y-6">
+                    
+                    <!-- GRUPO 1: PLANEACIÓN -->
+                    <div id="dep_g1" class="dep-pane space-y-6">
+                        <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 text-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block">Módulo G1: Planeación Estratégica</span>
+                            <h4 class="font-extrabold text-slate-950 text-base mb-2">Construyendo el Rumbo de la Expansión Nacional</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed text-justify mb-4">
+                                Carlos Mendoza necesita una brújula corporativa de triple impacto (social, ambiental y económico) que encauce los <strong>$1.200 millones COP</strong> y defienda la marca del ingreso masivo de scooters importados de bajo costo. Su labor es diseñar el mapa estratégico maestro.
+                            </p>
+                            
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Misión y Visión Institucional</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Deben redactar una <strong>Misión</strong> y una <strong>Visión</strong>. Recuerden que la Misión define el propósito actual con enfoque de triple impacto (no solo vender scooters, sino el impacto en Bogotá y en el plástico de alta densidad). La Visión debe proyectarse estrictamente a <strong>5 años</strong> indicando metas cuantificables de expansión en Medellín, Cali y Barranquilla.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: 4 Objetivos Corporativos (SMART)</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Diseñen 4 metas corporativas bajo la metodología SMART. Deben ser <strong>S</strong>pecíficas, <strong>M</strong>edibles, <strong>A</strong>lcanzables, <strong>R</strong>ealistas y con un <strong>T</strong>iempo de cumplimiento acotado.
+                                    </p>
+                                    <div class="bg-slate-50 p-2.5 rounded border border-slate-200 text-[10px] text-slate-500 font-mono">
+                                        Fórmula SMART recomendada: [Acción (Verbo)] + [Qué (Métrica)] + [Cuánto (Porcentaje o Cifra)] + [Cuándo (Plazo exacto)].
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-3"></i> Paso 3: Matriz DOFA de Sistema Abierto</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-2">
+                                        Construyan la matriz: 2 Fortalezas, 2 Debilidades, 2 Oportunidades y 2 Amenazas. 
+                                    </p>
+                                    <p class="text-xs text-slate-700 font-semibold mb-2">Pregunta Clave de Análisis a responder:</p>
+                                    <p class="text-xs text-slate-600 italic bg-amber-50 p-2.5 rounded border border-amber-200 leading-relaxed text-justify">
+                                        "¿De qué manera el uso técnico de polímeros reciclados de alta densidad funciona como una fortaleza o barrera de entrada estratégica frente a las amenazas de fluctuación arancelaria que sufren los competidores de vehículos importados?"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 2: PRODUCCIÓN -->
+                    <div id="dep_g2" class="dep-pane space-y-6 hidden">
+                        <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 text-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block">Módulo G2: Producción y Operaciones</span>
+                            <h4 class="font-extrabold text-slate-950 text-base mb-2">Organización y Diseño Estructurado del Taller de Ensamblaje</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed text-justify mb-4">
+                                Con la tecnificación de la planta (que consume el 40% del capital inicial), la empresa pasa de un taller rústico a una cadena industrial. Su objetivo es decidir cómo organizar las funciones del trabajo y del personal para erradicar las ineficiencias.
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Criterio de Departamentalización</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Deben definir y justificar bajo qué criterio organizarán la planta en expansión. Comparen y elijan formalmente entre:
+                                    </p>
+                                    <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1 mb-3">
+                                        <li><strong>Departamentalización por Procesos:</strong> Organizar la planta por etapas consecutivas (Área de Inyección de polímero, Área de Ensamblaje de baterías de litio, Área de Control de calidad y empaque).</li>
+                                        <li><strong>Departamentalización por Producto:</strong> Organizar en dos líneas de montaje independientes y autónomas (Línea de Bicicletas Urbanas y Línea de Scooters de Alta Autonomía).</li>
+                                    </ul>
+                                    <p class="text-xs text-slate-700 font-semibold mb-2">Evaluación Requerida:</p>
+                                    <p class="text-xs text-slate-600 italic bg-amber-50 p-2.5 rounded border border-amber-200 leading-relaxed text-justify">
+                                        Analicen cuál de las dos opciones optimiza mejor el presupuesto del 40% para tecnología, mitiga el cuello de botella actual y ofrece mayor flexibilidad si la demanda de scooters crece por encima de las bicicletas.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Organigrama Funcional y Líneas de Reporte</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed">
+                                        Diseñen la estructura jerárquica de la planta en expansión de forma visual o esquemática. En su documento colaborativo, deben delimitar:
+                                    </p>
+                                    <ul class="list-decimal pl-5 text-xs text-slate-600 space-y-1 mt-2">
+                                        <li><strong>Niveles Jerárquicos:</strong> Estratégico (Directivos), Táctico (Supervisores) y Operativo (Operarios).</li>
+                                        <li><strong>Tramos de Control:</strong> Cuántos operarios reportan directamente a cada supervisor (recuerden que la fuerza laboral sube a 35 operarios especializados).</li>
+                                        <li><strong>Especialización del trabajo:</strong> Qué funciones específicas tiene cada división del taller para evitar el retraso por duplicidad de roles.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 3: TALENTO HUMANO -->
+                    <div id="dep_g3" class="dep-pane space-y-6 hidden">
+                        <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 text-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block">Módulo G3: Talento Humano</span>
+                            <h4 class="font-extrabold text-slate-950 text-base mb-2">Integración de Personal de Alto Desempeño</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed text-justify mb-4">
+                                Eco-Movilidad S.A. va a triplicar su plantilla operativa (pasando de 12 a 35 operarios) y contratará de manera inmediata a <strong>3 Ingenieros de Diseño Automotriz Sostenible</strong>. Su tarea es diseñar los perfiles óptimos para capturar el mejor talento.
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Análisis de Cargo (Ficha Descriptiva)</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Estructuren la ficha técnica descriptiva de puesto para ambos cargos. Deben completar los siguientes campos en su documento:
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-2 mb-2 font-mono">
+                                        <p><strong>Estructura Guía para Ingeniero de Diseño Automotriz Sostenible:</strong></p>
+                                        <ul class="list-disc pl-5 space-y-1 text-slate-600 font-sans">
+                                            <li><strong>Educación y Requisitos:</strong> (Ej: Ingeniería Mecánica / Electrónica con especialización en movilidad eléctrica o sostenibilidad).</li>
+                                            <li><strong>Experiencia Mínima:</strong> (Ej: 2 años en diseño de vehículos o componentes ecológicos).</li>
+                                            <li><strong>Destrezas Técnicas:</strong> (Ej: Software CAD/CAM, análisis de ciclo de vida de materiales, polímeros reciclados).</li>
+                                            <li><strong>Responsabilidad Clave:</strong> (Ej: Rediseñar los componentes estructurales para optimizar peso y resistencia, y controlar el ensamblaje de baterías).</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-2 font-mono">
+                                        <p><strong>Estructura Guía para Operarios de Ensamblaje Avanzado:</strong></p>
+                                        <ul class="list-disc pl-5 space-y-1 text-slate-600 font-sans">
+                                            <li><strong>Educación:</strong> (Ej: Bachiller Técnico, Tecnólogo en Mecánica o Electricidad).</li>
+                                            <li><strong>Experiencia:</strong> (Ej: 1 año en líneas de ensamble manufacturero).</li>
+                                            <li><strong>Destrezas Manuales:</strong> (Ej: Uso de herramientas de torsión calibradas, lectura de diagramas, manejo seguro de celdas de litio).</li>
+                                            <li><strong>Responsabilidades:</strong> (Ej: Ensamblado físico del chasis, cableado y anclaje de motores).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Flujograma de Convocatoria y Selección</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Diseñen las fases del proceso de selección (Convocatoria pública ➔ Filtro de hojas de vida ➔ Prueba técnica de destreza operativa ➔ Entrevista de cultura de triple impacto ➔ Contratación).
+                                    </p>
+                                    <p class="text-xs text-slate-700 font-semibold mb-2">Análisis Teórico Crítico:</p>
+                                    <p class="text-xs text-slate-600 italic bg-amber-50 p-2.5 rounded border border-amber-200 leading-relaxed text-justify">
+                                        Argumenten los pros y contras de reclutar de manera interna (ofrecer ascensos a los operarios actuales de Eco-Movilidad S.A.) frente a una estrategia externa de inyección de talento fresco para la planta de ensamblaje tecnificada.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 4: LIDERAZGO -->
+                    <div id="dep_g4" class="dep-pane space-y-6 hidden">
+                        <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 text-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block">Módulo G4: Liderazgo y Cultura</span>
+                            <h4 class="font-extrabold text-slate-950 text-base mb-2">Dirección, Empowerment y Desatascamiento de Procesos</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed text-justify mb-4">
+                                Actualmente, la planta tiene un severo cuello de botella administrativo: los operarios detienen líneas enteras porque dependen de la firma manuscrita de un directivo de la alta gerencia para autorizar el cambio de una pieza menor. Deben aplicar herramientas de dirección para descentralizar el poder de forma inteligente.
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Selección del Estilo de Liderazgo</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Determinen qué estilo guiará a los supervisores de la nueva planta de 35 operarios:
+                                    </p>
+                                    <ul class="list-disc pl-5 text-xs text-slate-600 space-y-2 mb-3">
+                                        <li><strong>Liderazgo Situacional:</strong> Adaptar el estilo de dirección (dirigir, persuadir, participar, delegar) según el grado de madurez técnica y motivacional del operario (ej. un operario antiguo vs. uno recién contratado).</li>
+                                        <li><strong>Liderazgo Transformacional:</strong> Inspirar y alinear la visión del operario con los ideales del triple impacto ambiental y el desarrollo de innovación.</li>
+                                    </ul>
+                                    <p class="text-xs text-slate-700 font-semibold mb-2">Sustentación Requerida:</p>
+                                    <p class="text-xs text-slate-600 italic bg-amber-50 p-2.5 rounded border border-amber-200 leading-relaxed text-justify">
+                                        Justifiquen cuál de estos dos enfoques teóricos es más efectivo para manejar una transición donde los operarios antiguos se sienten abrumados por la introducción de la nueva maquinaria.
+                                    </p>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Política Formal de Empowerment</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Escriban una política estructurada de autonomía con límites de autoridad específicos para que los operarios de primera línea actúen de inmediato sin esperar firmas.
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-3 font-mono">
+                                        <p class="font-bold text-slate-800">Guía de Redacción de la Política:</p>
+                                        <ul class="list-decimal pl-5 space-y-2 text-slate-600 font-sans text-justify">
+                                            <li><strong>Rango de Autonomía de Calidad:</strong> Autorizar a los operarios a detener la banda transportadora inmediatamente si se detecta un defecto visual repetitivo en las baterías de litio, sin pedir aprobación previa del supervisor.</li>
+                                            <li><strong>Límites Financieros de Reemplazo:</strong> Permitir al operario requisar de forma autónoma materiales en el almacén de repuestos con un costo unitario menor a $50.000 COP para reemplazar partes defectuosas.</li>
+                                            <li><strong>Canal de Registro:</strong> El operario debe registrar la anomalía y la acción correctiva tomada en la tableta del taller durante la misma jornada de trabajo.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 5: COMUNICACIÓN -->
+                    <div id="dep_g5" class="dep-pane space-y-6 hidden">
+                        <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 text-sm">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block">Módulo G5: Comunicación y Marketing</span>
+                            <h4 class="font-extrabold text-slate-950 text-base mb-2">Estrategia de Lanzamiento e Interacción con el Entorno</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed text-justify mb-4">
+                                Para expandirse con éxito a Medellín, Cali y Barranquilla, Eco-Movilidad S.A. no solo debe vender; debe educar al consumidor sobre el valor de comprar bicicletas y scooters fabricados con polímero reciclado y blindar la marca de falsas acusaciones de "lavado de imagen verde" (greenwashing).
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Esquema del Proceso de Comunicación</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Detallen los elementos del modelo clásico de comunicación adaptados al lanzamiento nacional:
+                                    </p>
+                                    <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1 mb-2">
+                                        <li><strong>Emisor:</strong> Eco-Movilidad S.A. (Representada por Carlos Mendoza y su narrativa de triple impacto).</li>
+                                        <li><strong>Codificación (Mensaje Central):</strong> "¿Cómo empaquetar de forma atractiva y honesta el mensaje de que un vehículo hecho de botellas recicladas es igual de seguro, duradero y de alta fidelidad que uno de aluminio convencional?"</li>
+                                        <li><strong>Canales de Transmisión:</strong> Canales digitales directos, redes de colectivos de movilidad urbana e influencers del sector ecológico.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-emerald-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Control de Ruidos y Canales de Feedback</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Identifiquen ruidos en la comunicación y canales de retroalimentación para medir los resultados:
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-3 font-mono">
+                                        <p class="font-bold text-slate-800">Guía de Estructura de Solución:</p>
+                                        <ul class="list-decimal pl-5 space-y-2 text-slate-600 font-sans text-justify">
+                                            <li><strong>Ruido 1 (Desconfianza de Resistencia):</strong> El prejuicio común de que el chasis plástico reciclado se romperá o desgastará rápidamente con la lluvia y baches en Colombia.</li>
+                                            <li><strong>Ruido 2 (Greenwashing):</strong> La creencia pública de que la empresa solo es ecológica por marketing y no por un verdadero impacto medible.</li>
+                                            <li><strong>Ruido 3 (Sistemas):</strong> La brecha de comunicación interna entre los tiempos de entrega prometidos por marketing y los retrasos reales en la planta de ensamble.</li>
+                                            <li><strong>Canal de Feedback 1:</strong> Encuesta digital directa poscompra automatizada para medir el índice de satisfacción.</li>
+                                            <li><strong>Canal de Feedback 2:</strong> Línea directa síncrona "Comité de Usuarios" con los primeros 100 compradores regionales en cada ciudad de expansión.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 6: FINANZAS -->
+                    <div id="dep_g6" class="dep-pane space-y-6 hidden">
+                        <div class="bg-amber-950 text-amber-50 p-5 rounded-xl border border-amber-900 shadow-sm text-sm">
+                            <span class="bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block"><i class="fa-solid fa-triangle-exclamation"></i> Módulo G6: Finanzas y Presupuestos</span>
+                            <h4 class="font-extrabold text-amber-400 text-base mb-2">Control Financiero Preventivo y Techos de Materia Prima</h4>
+                            <p class="text-xs text-amber-200 leading-relaxed text-justify mb-4">
+                                <strong>La Alerta Crítica:</strong> El presupuesto estándar por kilogramo de polímero reciclado procesado es de <strong>$8.500 COP</strong>. Sin embargo, debido a variaciones en la recolección, el precio de compra en el mercado puede escalar. Cruzar el techo de los <strong>$9.200 COP/kg</strong> arruina completamente el margen de contribución del producto de expansión.
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4 text-slate-800">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-amber-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Catálogo de Estándares Monetarios</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Escriban el catálogo de límites financieros para proteger el capital de inversión de los $1.200 millones COP:
+                                    </p>
+                                    <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1 mb-2">
+                                        <li><strong>Precio de Compra Ideal:</strong> $8.500 COP / kg de polímero reciclado óptimo.</li>
+                                        <li><strong>Límite de Alerta Preventiva:</strong> $8.900 COP / kg (dispara notificación inmediata de revisión de proveedores).</li>
+                                        <li><strong>Techo Crítico No-Procesable:</strong> $9.200 COP / kg (suspensión de compras automáticas de ese lote).</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-amber-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Flujo del Control Preventivo de Compras</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        El control preventivo actúa *antes* de que ocurra la acción y se gaste el dinero. Deben redactar un flujograma paso a paso del protocolo que el departamento de Compras debe seguir de manera estricta antes de emitir un pago a un proveedor de materias primas.
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-3 font-mono">
+                                        <p class="font-bold text-slate-800">Protocolo de Control Obligatorio:</p>
+                                        <ul class="list-decimal pl-5 space-y-2 text-slate-600 font-sans text-justify">
+                                            <li><strong>Filtro 1: Cotización Formal:</strong> Compras debe recibir por escrito la cotización del proveedor de plástico reciclado indicando volumen total disponible y costo por kilogramo.</li>
+                                            <li><strong>Filtro 2: Validación de Sistema (Match de Costo):</strong> El sistema ERP contrasta la cotización con el catálogo. Si el precio es menor o igual a $8.500, se aprueba automáticamente la orden. Si está entre $8.501 y $9.199 COP, se requiere la firma y justificación de Compras en conjunto con el Director de Planta.</li>
+                                            <li><strong>Filtro 3: Bloqueo de Techo Crítico:</strong> Si la cotización del kilo excede los $9.200 COP, el sistema bloquea el desembolso y el grupo de Compras debe convocar de inmediato al Comité de Calidad (Grupo 7) para buscar alternativas o proveedores nacionales secundarios.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRUPO 7: CALIDAD -->
+                    <div id="dep_g7" class="dep-pane space-y-6 hidden">
+                        <div class="bg-red-950 text-red-50 p-5 rounded-xl border border-red-900 shadow-sm text-sm">
+                            <span class="bg-red-500/20 text-red-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 inline-block"><i class="fa-solid fa-bug"></i> Módulo G7: Calidad e Innovación</span>
+                            <h4 class="font-extrabold text-red-400 text-base mb-2">Control de Operaciones mediante Balanced Scorecard y Kaizen</h4>
+                            <p class="text-xs text-red-200 leading-relaxed text-justify mb-4">
+                                <strong>La Alerta de Calidad:</strong> Durante el ensamblaje de las celdas de litio para las baterías, se registra una alarmante tasa de defectos del <strong>4.2%</strong>. Esto genera reprocesos muy caros en el taller, detiene los camiones de despacho a las nuevas ciudades de expansión y pone en riesgo la reputación de los vehículos. Su misión es controlar estas desviaciones de manera sistémica.
+                            </p>
+
+                            <!-- PASO A PASO DETALLADO -->
+                            <div class="space-y-4 text-slate-800">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-red-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-1"></i> Paso 1: Cuadro de Mando (Balanced Scorecard)</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        Para mantener el control del negocio, completen un indicador clave, una meta retadora y una iniciativa aplicable para cada una de las 4 perspectivas tradicionales del BSC:
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-3 font-mono">
+                                        <p class="font-bold text-slate-800">Estructura Guía para el BSC en su documento:</p>
+                                        <ul class="list-disc pl-5 space-y-2 text-slate-600 font-sans text-justify">
+                                            <li><strong>Perspectiva Financiera:</strong> (Ej: Asegurar que el margen de rentabilidad neto por scooter sea superior al 25% controlando el techo del polímero de $8.500 COP).</li>
+                                            <li><strong>Perspectiva del Cliente:</strong> (Ej: Lograr un indicador de recomendación neta de clientes superior al 90% en Medellín y Cali).</li>
+                                            <li><strong>Perspectiva de Procesos Internos:</strong> (Ej: Reducir drásticamente la tasa de defectos en el ensamblaje de baterías de litio de su actual 4.2% a menos de un 1.0% en un plazo de 6 meses).</li>
+                                            <li><strong>Perspectiva de Aprendizaje / Crecimiento:</strong> (Ej: Capacitar al 100% de los 35 operarios en las guías técnicas de la nueva maquinaria e inyección de plástico).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                                    <h5 class="font-bold text-xs text-red-900 uppercase tracking-wider mb-2"><i class="fa-solid fa-2"></i> Paso 2: Plan Kaizen para Reducción de Defectos</h5>
+                                    <p class="text-xs text-slate-600 text-justify leading-relaxed mb-3">
+                                        La metodología Kaizen busca la mejora continua incremental, eliminando la "muda" (desperdicio). Redacten las fases del plan para atacar la tasa de defectos del 4.2%:
+                                    </p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-3 font-mono">
+                                        <p class="font-bold text-slate-800">Pautas de las Fases del Plan de Mejora:</p>
+                                        <ul class="list-decimal pl-5 space-y-2 text-slate-600 font-sans text-justify">
+                                            <li><strong>Fase A: Diagnóstico de la Falla:</strong> Identificar en qué etapa exacta del ensamblaje del litio se daña la celda (ej: mala soldadura, sobrecalentamiento manual o vibración del chasis).</li>
+                                            <li><strong>Fase B: Estandarización del Método:</strong> Diseñar una guía visual de ensamble paso a paso colgada en cada estación de trabajo para evitar variaciones empíricas.</li>
+                                            <li><strong>Fase C: Poka-Yoke (A prueba de errores):</strong> Diseñar un molde físico o un acople magnético para sostener las celdas durante la soldadura, impidiendo que el operario las coloque al revés o de forma inestable.</li>
+                                            <li><strong>Fase D: Ciclo de Control Síncrono:</strong> Implementar reuniones de pie de 5 minutos al inicio del turno para compartir retroalimentación inmediata sobre piezas fallidas detectadas el día de ayer.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: TABLERO DE EVALUACIÓN (RÚBRICA) -->
+            <section id="sec_rubrica" class="seccion-contenido bg-white p-6 md:p-8 rounded-xl shadow-md border border-slate-200 hidden">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Criterios de Éxito</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Rúbrica de Evaluación Ejecutiva</h2>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                    <table class="w-full border-collapse border border-slate-200 text-left text-xs">
+                        <thead>
+                            <tr class="bg-slate-800 text-white font-semibold">
+                                <th class="border border-slate-200 p-3.5 w-1/5">Ítem de Evaluación</th>
+                                <th class="border border-slate-200 p-3.5 bg-emerald-900 text-emerald-100">Excelente (4.5 - 5.0)</th>
+                                <th class="border border-slate-200 p-3.5 bg-blue-900 text-blue-100">Bueno (4.0 - 4.4)</th>
+                                <th class="border border-slate-200 p-3.5 bg-amber-800 text-amber-100">Regular (3.0 - 3.9)</th>
+                                <th class="border border-slate-200 p-3.5 bg-red-900 text-red-100">Bajo (1.0 - 2.9)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="border border-slate-200 p-3.5 font-bold bg-slate-50">1. Rigor Técnico de la Fase Asignada</td>
+                                <td class="border border-slate-200 p-3.5">El artefacto o herramienta técnica de la fase está perfectamente estructurado, sin errores conceptuales y adaptado al negocio.</td>
+                                <td class="border border-slate-200 p-3.5">Desarrolla la fase administrativa con claridad, aplicando los conceptos teóricos de forma adecuada a la empresa.</td>
+                                <td class="border border-slate-200 p-3.5">Presenta la herramienta administrativa de forma ambigua o incompleta, mostrando debilidades teóricas leves.</td>
+                                <td class="border border-slate-200 p-3.5">El entregable carece de sustento administrativo, omite los términos clave o confunde las bases teóricas.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="border border-slate-200 p-3.5 font-bold bg-slate-50">2. Aplicación Práctica al Caso (Contextualización)</td>
+                                <td class="border border-slate-200 p-3.5">Toda la propuesta responde directamente a los datos de "Eco-Movilidad S.A." (polímeros, expansión, cifras y metas).</td>
+                                <td class="border border-slate-200 p-3.5">Adapta la mayoría de sus propuestas a la naturaleza de la empresa, vinculando la teoría con el sector de movilidad.</td>
+                                <td class="border border-slate-200 p-3.5">Diseña propuestas genéricas que podrían aplicar a cualquier organización, descuidando los datos específicos del caso.</td>
+                                <td class="border border-slate-200 p-3.5">No tiene en cuenta el contexto de la empresa, la inversión de capital ni el producto del caso de estudio.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="border border-slate-200 p-3.5 font-bold bg-slate-50">3. Conectividad Sistémica (El Puente)</td>
+                                <td class="border border-slate-200 p-3.5">Demuestra una articulación perfecta e impecable con los insumos del departamento anterior y los requerimientos del siguiente.</td>
+                                <td class="border border-slate-200 p-3.5">Logra coordinar el entregable con las áreas adyacentes, manteniendo la coherencia de la estructura organizacional.</td>
+                                <td class="border border-slate-200 p-3.5">Muestra un esfuerzo de integración aislado; el documento final presenta baches lógicos entre un departamento y otro.</td>
+                                <td class="border border-slate-200 p-3.5">Trabaja de forma totalmente aislada; las propuestas contradicen abiertamente las decisiones de los otros comités.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="border border-slate-200 p-3.5 font-bold bg-slate-50">4. Calidad del Entregable Ejecutivo</td>
+                                <td class="border border-slate-200 p-3.5">Presenta un reporte gerencial estructurado, altamente scannable, profesional, con justificaciones viables y ejecutivas.</td>
+                                <td class="border border-slate-200 p-3.5">El reporte es ordenado, legible y cumple formalmente con la estructura requerida para la toma de decisiones.</td>
+                                <td class="border border-slate-200 p-3.5">El formato es descuidado, presenta texto denso sin jerarquía clara o carece de la formalidad académica exigida.</td>
+                                <td class="border border-slate-200 p-3.5">El entregable es desorganizado, incompleto, con fallas de redacción o sin estructura profesional legible.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="border border-slate-200 p-3.5 font-bold bg-slate-50">5. Sustentación del Sistema Vivo</td>
+                                <td class="border border-slate-200 p-3.5">Defiende la propuesta demostrando dominio absoluto de cómo su área afecta la viabilidad de la empresa en su primer año de expansión.</td>
+                                <td class="border border-slate-200 p-3.5">Expone con claridad los aportes del departamento a la supervivencia de la organización y responde adecuadamente.</td>
+                                <td class="border border-slate-200 p-3.5">Expone de forma mecánica la teoría, con dificultades para argumentar el impacto real de sus decisiones en el negocio.</td>
+                                <td class="border border-slate-200 p-3.5">No logra sustentar el proyecto o demuestra desconocimiento de la relación entre su área y el sistema abierto de la empresa.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 bg-slate-100 p-4 text-xs text-slate-600 rounded-lg text-center font-semibold">
+                    Cada uno de los 5 ítems se puntuará de 1.0 a 5.0. La nota final de su comité resultará del promedio simple de estos 5 resultados.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 text-center border-t border-slate-800">
+        <p>© 2026 Eco-Movilidad S.A. — Intranet de Guía y Navegación del Proceso Administrativo. Reservado para fines didácticos universitarios.</p>
+    </footer>
+
+    <!-- LOGICA SCRIPT INTERNA -->
+    <script>
+        // Cambiar entre pestañas generales de la guía
+        function cambiarSeccion(seccion) {
+            document.querySelectorAll('.seccion-contenido').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`sec_${seccion}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('bg-emerald-50', 'border-r-4', 'border-emerald-600', 'text-emerald-950');
+                el.classList.add('text-slate-600', 'hover:bg-slate-50');
+                const icon = el.querySelector('i');
+                if (icon) icon.className = icon.className.replace('text-emerald-600', 'text-slate-400');
+            });
+
+            const activeBtn = document.getElementById(`btn_${seccion}`);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+            activeBtn.classList.add('bg-emerald-50', 'border-r-4', 'border-emerald-600', 'text-emerald-950');
+            const activeIcon = activeBtn.querySelector('i');
+            if (activeIcon) activeIcon.className = activeIcon.className.replace('text-slate-400', 'text-emerald-600');
+        }
+
+        // Alternar paneles de departamentos del menú select
+        function alternarVisibilidadDepartamento() {
+            const elegido = document.getElementById('select_departamento').value;
+            document.querySelectorAll('.dep-pane').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`dep_${elegido}`).classList.remove('hidden');
+        }
+
+        // Inicialización
+        window.onload = function() {
+            alternarVisibilidadDepartamento();
+        };
+    </script>
+</body>
+</html>
